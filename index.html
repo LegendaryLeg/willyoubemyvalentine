@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will you be my Valentine? 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <!-- Background music: starts low, no autoplay at full volume -->
+    <audio id="bg-music" loop preload="auto" aria-label="Background music">
+      <source src="Neizvesten_-_Elevator_Music_-_Vanoss_Gaming_Background_Music_HD_(SkySound.cc).mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Question screen (visible by default) -->
+    <section id="question-screen" class="screen screen--question" aria-label="Valentine question">
+      <!-- Centered GIF: default idle, switches on Yes/No -->
+      <div class="gif-wrap">
+        <img id="gif-display" class="gif-img" src="cute-blinking.gif" alt="" role="presentation">
+      </div>
+      <div class="card card--question">
+        <h1 class="headline">Will you be my Valentine? <span class="emoji" aria-hidden="true">💖</span></h1>
+        <div class="buttons">
+          <button type="button" id="btn-yes" class="btn btn--yes">
+            Yes <span class="emoji" aria-hidden="true">💕</span>
+          </button>
+          <button type="button" id="btn-no" class="btn btn--no">
+            <span id="btn-no-text">No <span class="emoji" aria-hidden="true">😢</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Celebration screen (hidden until Yes is clicked): yay GIF centered, text below -->
+    <section id="celebration-screen" class="screen screen--celebration hidden" aria-label="Celebration">
+      <div class="gif-wrap gif-wrap--celebration">
+        <img class="gif-img gif-celebration" src="yay.gif" alt="" role="presentation">
+      </div>
+      <div class="card card--celebration">
+        <p class="celebration-message">Yay! I was scared you would say no <span class="emoji" aria-hidden="true">🎉</span></p>
+        <p class="celebration-sub">Can't wait for February 14 <span class="emoji" aria-hidden="true">❤️</span></p>
+        <div id="hearts-container" class="hearts-container" aria-hidden="true"></div>
+      </div>
+      <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+    </section>
+
+    <!-- Volume: fixed bottom right -->
+    <div class="volume-control" aria-label="Volume">
+      <label for="volume-slider" class="volume-label">Volume</label>
+      <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="15" aria-label="Volume control">
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+/* ============================================
+   Valentine Page — Mobile-first, romantic theme
+   ============================================ */
+
+:root {
+  --color-bg: #fff5f7;
+  --color-card: #ffffff;
+  --color-accent: #e91e63;
+  --color-accent-soft: #f8bbd9;
+  --color-yes: #c2185b;
+  --color-yes-hover: #ad1457;
+  --color-no: #b0bec5;
+  --color-no-hover: #90a4ae;
+  --color-text: #4a2c2a;
+  --color-text-soft: #6d4c4a;
+  --shadow-soft: 0 4px 20px rgba(233, 30, 99, 0.12);
+  --shadow-card: 0 8px 32px rgba(233, 30, 99, 0.15);
+  --radius: 1.25rem;
+  --radius-btn: 2rem;
+  --transition: 0.3s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-x: hidden;
+}
+
+.page {
+  width: 100%;
+  max-width: 28rem;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .page {
+    max-width: 36rem;
+  }
+}
+
+/* ----- Question screen: GIF on top (centered), text/card below ----- */
+.screen--question {
+  flex-direction: column;
+  gap: 0;
+  min-height: auto;
+}
+
+/* ----- Centered GIF (responsive, no overflow) ----- */
+.gif-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  min-height: 0;
+  max-height: min(42vh, 14rem);
+}
+
+@media (min-width: 768px) {
+  .gif-wrap {
+    max-height: min(38vh, 18rem);
+    margin-bottom: 1.5rem;
+  }
+}
+
+.gif-img {
+  max-width: 100%;
+  max-height: min(42vh, 14rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+@media (min-width: 768px) {
+  .gif-img {
+    max-height: min(38vh, 18rem);
+  }
+}
+
+.gif-img.gif-fade-out {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.gif-img.gif-fade-in {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ----- Screens ----- */
+.screen {
+  width: 100%;
+  min-height: 20rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: screenIn 0.5s ease forwards;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+@keyframes screenIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ----- Cards ----- */
+.card {
+  width: 100%;
+  padding: 2rem 1.5rem;
+  background: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  position: relative;
+}
+
+.card--question {
+  animation: cardEntrance 0.6s ease 0.1s both;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ----- Headline ----- */
+.headline {
+  margin: 0 0 1rem;
+  font-size: clamp(1.35rem, 5vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+/* ----- Volume control: fixed bottom right ----- */
+.volume-control {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  z-index: 20;
+}
+
+.volume-label {
+  font-size: 0.75rem;
+  color: var(--color-text-soft);
+  font-weight: 500;
+}
+
+.volume-slider {
+  width: 6rem;
+  height: 1.5rem;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.volume-slider:focus {
+  outline: none;
+}
+
+.volume-slider:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.volume-slider::-webkit-slider-runnable-track {
+  height: 0.35rem;
+  background: var(--color-accent-soft);
+  border-radius: 2px;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  margin-top: -0.4rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform var(--transition);
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.volume-slider::-moz-range-track {
+  height: 0.35rem;
+  background: var(--color-accent-soft);
+  border-radius: 2px;
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .volume-control {
+    bottom: 1.5rem;
+    right: 1.5rem;
+  }
+  .volume-slider {
+    width: 7rem;
+  }
+}
+
+.emoji {
+  display: inline-block;
+}
+
+/* ----- Buttons: side by side ----- */
+.buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn {
+  min-height: 3.25rem;
+  min-width: 7.5rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  flex-shrink: 0;
+}
+
+@media (max-width: 360px) {
+  .buttons {
+    gap: 0.5rem;
+  }
+  .btn {
+    min-width: 6.5rem;
+    min-height: 3rem;
+    padding: 0.65rem 1rem;
+    font-size: 1rem;
+  }
+}
+
+.btn:focus {
+  outline: none;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.btn--yes {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-yes));
+  color: white;
+  box-shadow: 0 4px 14px rgba(194, 24, 91, 0.35);
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), min-width var(--transition), min-height var(--transition), padding var(--transition), font-size var(--transition);
+}
+
+.btn--yes:hover,
+.btn--yes:active {
+  background: linear-gradient(135deg, var(--color-yes-hover), var(--color-yes));
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(194, 24, 91, 0.4);
+}
+
+.btn--yes:active {
+  transform: scale(0.98);
+}
+
+/* Slight bounce when Yes is clicked (brief moment before screen change) */
+@keyframes yesBounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.12); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1.05); }
+}
+
+.btn--yes.bounce {
+  animation: yesBounce 0.4s ease;
+}
+
+/* Incremental Yes button growth on each No click (substantial, playful) */
+.btn--yes.grow-1 { min-width: 9.5rem; min-height: 3.75rem; padding: 0.85rem 1.75rem; font-size: 1.15rem; }
+.btn--yes.grow-2 { min-width: 11rem; min-height: 4rem; padding: 0.95rem 2rem; font-size: 1.2rem; }
+.btn--yes.grow-3 { min-width: 12.5rem; min-height: 4.25rem; padding: 1rem 2.25rem; font-size: 1.25rem; }
+.btn--yes.grow-4 { min-width: 14rem; min-height: 4.5rem; padding: 1.1rem 2.5rem; font-size: 1.3rem; }
+.btn--yes.grow-5 { min-width: 16rem; min-height: 4.75rem; padding: 1.2rem 2.75rem; font-size: 1.35rem; }
+
+@media (min-width: 480px) {
+  .btn--yes.grow-1 { min-width: 10rem; min-height: 4rem; }
+  .btn--yes.grow-2 { min-width: 11.5rem; min-height: 4.25rem; }
+  .btn--yes.grow-3 { min-width: 13rem; min-height: 4.5rem; }
+  .btn--yes.grow-4 { min-width: 15rem; min-height: 4.75rem; }
+  .btn--yes.grow-5 { min-width: 17rem; min-height: 5rem; }
+}
+
+.btn--no {
+  background: var(--color-no);
+  color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow var(--transition), background-color var(--transition);
+}
+
+.btn--no:hover,
+.btn--no:active {
+  background: var(--color-no-hover);
+}
+
+/* ----- Celebration screen ----- */
+/* ----- Celebration screen: yay GIF centered on top, text/card below ----- */
+.screen--celebration {
+  flex-direction: column;
+  gap: 0;
+  min-height: auto;
+}
+
+.gif-wrap--celebration {
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .gif-wrap--celebration {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.card--celebration {
+  animation: celebrateIn 0.6s ease both;
+}
+
+@keyframes celebrateIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.celebration-message {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.4rem, 5vw, 1.75rem);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.celebration-sub {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--color-text-soft);
+}
+
+/* ----- Floating hearts ----- */
+.hearts-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.heart-float {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: heartFloat 4s ease-in-out infinite;
+  opacity: 0.85;
+}
+
+.heart-float:nth-child(1) { left: 10%; animation-delay: 0s; }
+.heart-float:nth-child(2) { left: 30%; animation-delay: 0.5s; }
+.heart-float:nth-child(3) { left: 50%; animation-delay: 1s; }
+.heart-float:nth-child(4) { left: 70%; animation-delay: 1.5s; }
+.heart-float:nth-child(5) { left: 90%; animation-delay: 2s; }
+
+@keyframes heartFloat {
+  0%, 100% {
+    transform: translateY(100%) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-20%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ----- Confetti ----- */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  animation: confettiFall 3s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  from {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0.5;
+  }
+}
+
+/* ----- Desktop: larger card and spacing ----- */
+@media (min-width: 480px) {
+  body {
+    padding: 2rem;
+  }
+
+  .card {
+    padding: 2.5rem 2rem;
+  }
+
+  .headline {
+    margin-bottom: 1.5rem;
+  }
+
+  .buttons {
+    gap: 1rem;
+  }
+
+  .btn {
+    min-height: 3.5rem;
+    min-width: 8.5rem;
+    padding: 0.85rem 1.5rem;
+    font-size: 1.1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    padding: 2.5rem;
+  }
+  .card {
+    padding: 2.75rem 2.5rem;
+  }
+  .headline {
+    font-size: 1.75rem;
+    margin-bottom: 1.75rem;
+  }
+}
